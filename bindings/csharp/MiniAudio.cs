@@ -10118,6 +10118,7 @@ public struct ma_engine_node
     public ma_panner panner;
     public ma_gainer volumeGainer;
     public ma_atomic_float volume;
+    public float oldVolume;
     public float pitch;
     public float oldPitch;
     public float oldDopplerPitch;
