@@ -6725,6 +6725,69 @@ public struct ma_device_config
     public IntPtr stopCallback;
     public void* pUserData;
     public ma_resampler_config resampling;
+    public struct _playback_e__Struct {
+        public ma_device_id* pDeviceID;
+        public ma_format format;
+        public uint channels;
+        public byte* pChannelMap;
+        public ma_channel_mix_mode channelMixMode;
+        public uint calculateLFEFromSpatialChannels;
+        public ma_share_mode shareMode;
+    }
+    public _playback_e__Struct playback;
+    public struct _capture_e__Struct {
+        public ma_device_id* pDeviceID;
+        public ma_format format;
+        public uint channels;
+        public byte* pChannelMap;
+        public ma_channel_mix_mode channelMixMode;
+        public uint calculateLFEFromSpatialChannels;
+        public ma_share_mode shareMode;
+    }
+    public _capture_e__Struct capture;
+    public struct _wasapi_e__Struct {
+        public ma_wasapi_usage usage;
+        public byte noAutoConvertSRC;
+        public byte noDefaultQualitySRC;
+        public byte noAutoStreamRouting;
+        public byte noHardwareOffloading;
+        public uint loopbackProcessID;
+        public byte loopbackProcessExclude;
+    }
+    public _wasapi_e__Struct wasapi;
+    public struct _alsa_e__Struct {
+        public uint noMMap;
+        public uint noAutoFormat;
+        public uint noAutoChannels;
+        public uint noAutoResample;
+    }
+    public _alsa_e__Struct alsa;
+    public struct _pulse_e__Struct {
+        public IntPtr pStreamNamePlayback; // const char*
+        public IntPtr pStreamNameCapture;  // const char*
+        public int channelMap;
+    }
+    public _pulse_e__Struct pulse;
+    public struct _coreaudio_e__Struct {
+        public uint allowNominalSampleRateChange;
+    }
+    public _coreaudio_e__Struct coreaudio;
+    public struct _opensl_e__Struct {
+        public ma_opensl_stream_type streamType;
+        public ma_opensl_recording_preset recordingPreset;
+        public uint enableCompatibilityWorkarounds;
+    }
+    public _opensl_e__Struct opensl;
+    public struct _aaudio_e__Struct {
+        public ma_aaudio_usage usage;
+        public ma_aaudio_content_type contentType;
+        public ma_aaudio_input_preset inputPreset;
+        public ma_aaudio_allowed_capture_policy allowedCapturePolicy;
+        public uint noAutoStartAfterReroute;
+        public uint enableCompatibilityWorkarounds;
+        public uint allowSetBufferCapacity;
+    }
+    public _aaudio_e__Struct aaudio;
 }
 [StructLayout(LayoutKind.Sequential)]
 public struct ma_device_descriptor
